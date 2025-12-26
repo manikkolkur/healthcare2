@@ -46,7 +46,7 @@
 
       <!-- RIGHT SIDE: login button + hamburger (mobile only) -->
       <div class="header-right">
-<button id="loginBtn" class="login-btn">Login</button>
+<button id="loginBtn" class="login-btn data-link">Login</button>
 
 <script>
   document.getElementById('loginBtn')?.addEventListener('click', function(e){
@@ -101,114 +101,914 @@
       <li><a href="resources.html">Resources</a></li>
       <li><a href="contact.html">Contact</a></li>
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="login.html" class="mobile-login">Login</a></li>
+      <li><a href="login.html" class="mobile-login ">Login</a></li>
     </ul>
 
   </div>
 </div>
 </header>
+<section class="medical-hero">
+
+  <div class="hero-slider">
+
+    <!-- SLIDE 1 -->
+    <div class="hero-slide active">
+      <div class="hero-image reveal">
+        <img src="assets/images/doctor.webp" alt="Medical Slide 1">
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-tag reveal">VACCINES OF COVID-19</span>
+        <h1 class="reveal">Association Between<br>COVID-19 Vaccines</h1>
+        <p class="reveal">
+   Stackly Health Care delivers reliable medical solutions designed to people.
+        </p>
+        <a href="404page.html" class="hero-btn reveal">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="hero-slide">
+      <div class="hero-image reveal">
+        <img src="assets/images/doctor2.webp" alt="Medical Slide 2">
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-tag reveal">HIGHER LEVEL OF CARE</span>
+        <h1 class="reveal">Providing Total Health</h1>
+        <p class="reveal">
+          Equipment used for supporting and enhancing.
+        </p>
+        <a href="404page.html" class="hero-btn reveal">Shop Now</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.hero-slide');
+  const reveals = document.querySelectorAll('.reveal');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+
+    slides[index].querySelectorAll('.reveal').forEach((el, i) => {
+      el.classList.remove('show');
+      setTimeout(() => el.classList.add('show'), i * 120);
+    });
+  }
+
+  showSlide(current);
+
+  setInterval(() => {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }, 3000);
+
+  /* Scroll reveal trigger */
+  function revealOnScroll() {
+    slides.forEach(slide => {
+      const rect = slide.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        slide.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+
+<section class="promo-section">
+
+  <div class="promo-grid">
+
+    <!-- CARD 1 -->
+    <div class="promo-card bg-green">
+      <div class="promo-img reveal-item">
+        <img src="assets/images/mask.webp" alt="Surgical Mask">
+      </div>
+
+      <div class="promo-content">
+        <span class="promo-tag reveal-item word-animate">FABRIC SURGICAL MASK</span>
+        <h3 class="promo-tag reveal-item word-animate">Ply Surgical Mask<br>With Filter</h3>
+        <a href="404page.html" class="promo-btn">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="promo-card bg-cream">
+      <div class="promo-img reveal-item">
+        <img src="assets/images/legend.webp" alt="Stethoscope">
+      </div>
+
+      <div class="promo-content">
+        <span class="promo-tag reveal-item word-animate">SMART CARE STETHOSCOPES</span>
+        <h3 class="promo-tag reveal-item word-animate">Digital Stethoscope<br>For Doctors</h3>
+        <a href="404page.html" class="promo-btn">Shop Now</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.promo-card');
+
+  function revealCardsOnScroll() {
+    cards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 120) {
+        const items = card.querySelectorAll('.reveal-item');
+
+        items.forEach((item, i) => {
+          setTimeout(() => {
+            item.classList.add('show');
+          }, i * 150); // line-by-line inside card
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealCardsOnScroll);
+  window.addEventListener('load', revealCardsOnScroll);
+</script>
+
+
+<script>
+  /* Split text into words */
+  document.querySelectorAll('.word-animate').forEach(el => {
+    const words = el.textContent.trim().split(' ');
+    el.innerHTML = '';
+
+    words.forEach(word => {
+      const span = document.createElement('span');
+      span.textContent = word + ' ';
+      el.appendChild(span);
+    });
+  });
+
+  /* Animate word by word on scroll */
+  function animateWordsOnScroll() {
+    document.querySelectorAll('.word-animate').forEach(el => {
+      const rect = el.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 100) {
+        const words = el.querySelectorAll('span');
+
+        words.forEach((word, i) => {
+          setTimeout(() => {
+            word.classList.add('show-word');
+          }, i * 120); // word delay
+        });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateWordsOnScroll);
+  window.addEventListener('load', animateWordsOnScroll);
+</script>
 
 
 
+<section class="category-section">
+
+  <h2 class="category-title">Popular Categories</h2>
+
+  <div class="category-grid">
+
+    <div class="category-item">
+      <img src="assets/images/i1.webp" alt="Category 1">
+      <h4>Face Masks</h4>
+      <p>3 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i2.webp" alt="Category 2">
+      <h4>Microscope</h4>
+      <p>3 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i3.webp" alt="Category 3">
+      <h4>Blood Test</h4>
+      <p>1 Product</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i4.webp" alt="Category 4">
+      <h4>Thermometer</h4>
+      <p>5 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i5.webp" alt="Category 5">
+      <h4>Band Aid</h4>
+      <p>2 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i6.webp" alt="Category 6">
+      <h4>Tooth</h4>
+      <p>4 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i7.webp" alt="Category 7">
+      <h4>Stethoscope</h4>
+      <p>1 Product</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i9.webp" alt="Category 8">
+      <h4>Capusules</h4>
+      <p>6 Products</p>
+    </div>
+
+    <div class="category-item">
+      <img src="assets/images/i8.webp" alt="Category 9">
+      <h4>First-Aid-Kit</h4>
+      <p>2 Products</p>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const categoryItems = document.querySelectorAll('.category-item');
+
+  function revealCategoriesOnScroll() {
+    const triggerPoint = window.innerHeight - 120;
+
+    categoryItems.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+
+      if (rect.top < triggerPoint) {
+        setTimeout(() => {
+          item.classList.add('show');
+        }, index * 120); // one-by-one delay
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealCategoriesOnScroll);
+  window.addEventListener('load', revealCategoriesOnScroll);
+</script>
+
+<section class="latest-section">
+
+  <h2 class="latest-title">Latest Products</h2>
+
+  <div class="product-wrapper">
+
+    <!-- LEFT ARROW -->
+    <button class="nav-btn prev">&#10094;</button>
+
+    <!-- PRODUCT TRACK -->
+    <div class="product-track">
+
+      <!-- PRODUCT 1 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/p1.webp" alt="Product 1">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Multivitamin For Women</h4>
+          <p class="price">$12</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/p2.webp" alt="Product 2">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Advanced Research Microscope</h4>
+          <p class="price">$13</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/p3.webp" alt="Product 3">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Nivea Face Scrub</h4>
+          <p class="price">$14</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/p4.webp" alt="Product 4">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Himalaya Aloe Vera Face Wash</h4>
+          <p class="price">$15</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT 5 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/p5.webp" alt="Product 5">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Shea Butter Body Lotion</h4>
+          <p class="price">$12</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT 6 -->
+      <div class="product-card">
+        <div class="product-img">
+          <img src="assets/images/mask.webp" alt="Product 6">
+          <div class="product-actions">
+            <span class="icon">❤</span>
+            <span class="icon">👁</span>
+            <span class="icon">⟳</span>
+          </div>
+        </div>
+        <div class="product-info">
+          <h4>Disposable Surgical Face Mask</h4>
+          <p class="price">$12</p>
+              <a href="404page.html" class="add-cart-btn">ADD TO CART</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="nav-btn next">&#10095;</button>
+
+  </div>
+
+</section>
 
 
-<!-- HERO — Start -->
-<section class="hero hero-animated" id="hero">
-  <div class="hero-inner">
-    <!-- LEFT: copy -->
-    <div class="hero-copy">
-      <div class="hero-kicker">Trusted care, anytime</div>
-      <h1 class="hero-title">Real healthcare. <span class="neon">Human-first.</span></h1>
-      <p class="hero-sub">
-        High-tech diagnostics, compassionate specialists — all in one place. Book a consultation,
-        get instant advice, or join our teleconsultation network from the comfort of home.
+<script>
+  const track = document.querySelector('.product-track');
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+
+  let index = 0;
+  const cardWidth = document.querySelector('.product-card').offsetWidth + 20;
+  const totalCards = document.querySelectorAll('.product-card').length;
+  const visibleCards = 4;
+
+  nextBtn.addEventListener('click', () => {
+    if (index < totalCards - visibleCards) {
+      index++;
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (index > 0) {
+      index--;
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+    }
+  });
+</script>
+
+
+<section class="health-hero">
+
+  <div class="health-hero-inner">
+
+    <!-- LEFT CONTENT -->
+    <div class="health-content">
+      <span class="hero-tag fade-step">HIGHER LEVEL OF CARE</span>
+
+      <h1 class="fade-step">
+        Genuine Commitment<br>
+        To Your Health
+      </h1>
+
+      <p class="fade-step">
+        Stackly Health Care delivers trusted medical solutions designed
+        to support better health and patient well-being.
       </p>
 
-      <div class="hero-ctas">
-        <a href="404page.html" id="bookNow" class="btn btn-primary">Book Appointment</a>
-        <a href="404page.html" class="btn btn-ghost">Explore Services</a>
+      <a href="404page.html" class="hero-btn fade-step">
+        Shop Now
+      </a>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="health-image fade-step">
+      <img src="assets/images/girldocore.webp" alt="Healthcare Professional">
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+  const fadeItems = document.querySelectorAll('.fade-step');
+
+  function animateOnScroll() {
+    fadeItems.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 120) {
+        setTimeout(() => {
+          item.classList.add('visible');
+        }, index * 120); // line-by-line
+      }
+    });
+  }
+
+  window.addEventListener('scroll', animateOnScroll);
+  window.addEventListener('load', animateOnScroll);
+</script>
+
+
+
+
+<section class="offer-section">
+
+  <div class="offer-grid">
+
+    <!-- CARD 1 -->
+    <div class="offer-card bg-one">
+      <div class="offer-img fade-step">
+        <img src="assets/images/sani.webp" alt="Offer 1">
       </div>
 
-      <div class="hero-trust">
-        <div class="trust-item">
-          <div class="trust-number" data-target="37800">0</div>
-          <div class="trust-label">Patients</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-number" data-target="120">0</div>
-          <div class="trust-label">Doctors</div>
-        </div>
-        <div class="trust-item">
-          <div class="trust-number" data-target="4.8">0</div>
-          <div class="trust-label">Avg Rating</div>
-        </div>
+      <div class="offer-content">
+        <span class="fade-step">FLAT 25% OFF</span>
+        <h3 class="fade-step">Hand Sanitizer<br>Coronavirus</h3>
+        <a href="404page.html" class="offer-btn fade-step">SHOP NOW</a>
       </div>
     </div>
 
-    <!-- RIGHT: animated card -->
-    <div class="hero-visual" aria-hidden="true">
-      <div class="pulse-bg">
-        <svg class="heart-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 21s-7.5-4.8-9-8.3C0.9 8.2 4.4 4 8.7 6.2 10.5 7.1 12 9 12 9s1.5-1.9 3.3-2.8c4.3-2.2 7.8 2 5.7 6.5C19.5 16.2 12 21 12 21z" stroke="currentColor" stroke-width="0.6" fill="currentColor"/>
-        </svg>
-        <div class="hero-card">
-          <div class="card-head">
-            <div class="card-title">24/7 Teleconsultation</div>
-            <div class="card-sub">Connect with specialists instantly</div>
-          </div>
+    <!-- CARD 2 -->
+    <div class="offer-card bg-two">
+      <div class="offer-img fade-step">
+        <img src="assets/images/sani2.webp" alt="Offer 2">
+      </div>
 
-          <div class="card-stats">
-            <div><strong>Avg wait</strong><span>4 min</span></div>
-            <div><strong>Response</strong><span>Real-time</span></div>
-          </div>
+      <div class="offer-content">
+        <span class="fade-step">FLAT 15% OFF</span>
+        <h3 class="fade-step">Stereo Zoom<br>Microscope</h3>
+        <a href="404page.html" class="offer-btn fade-step">SHOP NOW</a>
+      </div>
+    </div>
 
-         <div class="card-actions">
-  <a href="404page.html" class="btn small">Book</a>
-  <a href="404page.html" class="btn outline small">Chat</a>
+    <!-- CARD 3 -->
+    <div class="offer-card bg-three">
+      <div class="offer-img fade-step">
+        <img src="assets/images/sani3.webp" alt="Offer 3">
+      </div>
+
+      <div class="offer-content">
+        <span class="fade-step">FLAT 20% OFF</span>
+        <h3 class="fade-step">New Forehead<br>Thermometer</h3>
+        <a href="404page.html" class="offer-btn fade-step">SHOP NOW</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const fadeSteps = document.querySelectorAll('.fade-step');
+
+  function runFadeSteps() {
+    fadeSteps.forEach((el, i) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 120) {
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, i * 120);
+      }
+    });
+  }
+
+  window.addEventListener('scroll', runFadeSteps);
+  window.addEventListener('load', runFadeSteps);
+</script>
+
+
+<section class="testimonial-section">
+
+  <div class="testimonial-wrap">
+
+    <!-- LEFT CONTENT -->
+    <div class="testimonial-left">
+      <h2>Our Clients<br>Testimonial</h2>
+
+      <div class="testimonial-arrows">
+        <button class="t-btn prev">&#10094;</button>
+        <button class="t-btn next">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- RIGHT SLIDER -->
+    <div class="testimonial-right">
+
+      <div class="testimonial-track">
+
+        <!-- CARD 1 -->
+        <div class="testimonial-card">
+          <p class="quote">
+            “Reliable product, consistently delivers.”
+          </p>
+
+          <p class="desc">
+            There are many variations of passages of Ipsum available but the majority have suffered alteration.
+          </p>
+
+          <div class="client">
+            <img src="assets/images/man1.webp" alt="Client 1">
+            <div>
+              <h4>Stefanie Rashford</h4>
+              <span>Pharmacist</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="testimonial-card">
+          <p class="quote">
+            “Excellent product, A+ customer service.”
+          </p>
+
+          <p class="desc">
+            There are many variations of passages of Ipsum available but the majority have suffered alteration.
+          </p>
+
+          <div class="client">
+            <img src="assets/images/man2.webp" alt="Client 2">
+            <div>
+              <h4>Jenny Cristofer</h4>
+              <span>Surgeon</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="testimonial-card">
+          <p class="quote">
+            "Impressive, durable and reliable performance.”
+          </p>
+
+          <p class="desc">
+            There are many variations of passages of Ipsum available but the majority have suffered alteration.
+          </p>
+
+          <div class="client">
+            <img src="assets/images/man3.webp" alt="Client 3">
+            <div>
+              <h4>Augusta Wind</h4>
+              <span>Doctor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="testimonial-card">
+          <p class="quote">
+           “Great offer on medical store solutions.”
+          </p>
+
+          <p class="desc">
+            There are many variations of passages of Ipsum available but the majority have suffered alteration.
+          </p>
+
+          <div class="client">
+            <img src="assets/images/lady.webp" alt="Client 4">
+            <div>
+              <h4>Meckdom Mery</h4>
+              <span>Nurse</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const testimonialTrack = document.querySelector('.testimonial-track');
+  const prevBtn = document.querySelector('.testimonial-arrows .prev');
+  const nextBtn = document.querySelector('.testimonial-arrows .next');
+  const testimonialCards = document.querySelectorAll('.testimonial-card');
+
+  if (!testimonialTrack || !prevBtn || !nextBtn || testimonialCards.length === 0) {
+    console.error('Testimonial slider elements missing');
+    return;
+  }
+
+  let currentIndex = 0;
+  const gap = 30;
+
+  function getCardWidth() {
+    return testimonialCards[0].offsetWidth + gap;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (currentIndex < testimonialCards.length - 1) {
+      currentIndex++;
+      testimonialTrack.style.transform =
+        `translateX(-${currentIndex * getCardWidth()}px)`;
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      testimonialTrack.style.transform =
+        `translateX(-${currentIndex * getCardWidth()}px)`;
+    }
+  });
+
+});
+</script>
+
+
+
+<section class="blog-section">
+
+  <h2 class="blog-title">Our Latest Blog</h2>
+
+  <div class="blog-wrapper">
+
+    <!-- LEFT ARROW -->
+    <button class="blog-nav blog-prev">&#10094;</button>
+
+    <!-- BLOG TRACK -->
+    <div class="blog-viewport">
+      <div class="blog-track">
+
+        <!-- BLOG 1 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/health.webp" alt="Blog 1">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 29, 2024 · BY EDITOR</span>
+            <h3>How to Write a Blog Post Your Readers Will Love</h3>
+            <p>
+              Why the world would end without travel coupons.
+              The 16 worst songs about spa deals.
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+        <!-- BLOG 2 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/blog2.webp" alt="Blog 2">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 26, 2024 · BY EDITOR</span>
+            <h3>9 Content Marketing Trends and Ideas to Increase Sales</h3>
+            <p>
+              Why do people think wholesale accessories are a good idea?
+              Unbelievable success stories.
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+        <!-- BLOG 3 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/blog3.webp" alt="Blog 3">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 25, 2024 · BY EDITOR</span>
+            <h3>“The Ultimate Guide to Marketing Strategies for Growth”</h3>
+            <p>
+              Many things about electronic devices your kids don't want you to know. stackly healthcare is best.
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+        <!-- BLOG 4 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/health7.webp" alt="Blog 4">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 24, 2024 · BY EDITOR</span>
+            <h3>50 Best Sales Questions to Determine Your Strategy</h3>
+            <p>
+            “The unconventional guide to modern software applications for enterprises”
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+        <!-- BLOG 5 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/blog5.webp" alt="Blog 5">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 24, 2024 · BY EDITOR</span>
+            <h3>6 Simple Ways to Boost Your Ecommerce Conversion</h3>
+            <p>
+              The best ways to utilize interview techniques and business insights.
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+        <!-- BLOG 6 -->
+        <article class="blog-card">
+          <div class="blog-img">
+            <img src="assets/images/blog6.webp" alt="Blog 6">
+          </div>
+          <div class="blog-content">
+            <span class="blog-meta">JUNE 23, 2024 · BY EDITOR</span>
+            <h3>9 Customer Experience Trends That Will Define the Future</h3>
+            <p>
+              Will businesses ever rule the world? Insights that surprise you.
+            </p>
+            <a href="404page.html" class="blog-link">READ MORE</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="blog-nav blog-next">&#10095;</button>
+
+  </div>
+
+</section>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const blogTrack = document.querySelector('.blog-track');
+  const blogPrev = document.querySelector('.blog-prev');
+  const blogNext = document.querySelector('.blog-next');
+  const blogCards = document.querySelectorAll('.blog-card');
+
+  let blogIndex = 0;
+
+  function getVisibleCount() {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 992) return 2;
+    return 3;
+  }
+
+  function slideBlog() {
+    const cardWidth = blogCards[0].offsetWidth + 30;
+    blogTrack.style.transform =
+      `translateX(-${blogIndex * cardWidth}px)`;
+  }
+
+  blogNext.addEventListener('click', () => {
+    const maxIndex = blogCards.length - getVisibleCount();
+    if (blogIndex < maxIndex) {
+      blogIndex += getVisibleCount();
+      slideBlog();
+    }
+  });
+
+  blogPrev.addEventListener('click', () => {
+    if (blogIndex > 0) {
+      blogIndex -= getVisibleCount();
+      slideBlog();
+    }
+  });
+
+  window.addEventListener('resize', slideBlog);
+
+});
+</script>
+
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div class="loader-content">
+
+    <div class="loader-logo">
+      <span>STACKLY</span>
+      <small>Hospital</small>
+    </div>
+
+    <div class="loader-bar">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </div>
 </div>
 
-        </div>
-      </div>
-    </div>
-  </div>
+<script>
+  const loader = document.getElementById('page-loader');
 
-  <!-- DRAWER (booking mock) -->
-  <div id="bookingDrawer" class="booking-drawer" aria-hidden="true">
-    <div class="drawer-inner">
-      <button id="drawerClose" class="drawer-close" aria-label="Close booking">✕</button>
-      <h3>Quick Book</h3>
-      <form id="quickBookForm" class="quick-book-form">
-        <label>
-          Full name
-          <input type="text" name="name" required />
-        </label>
-        <label>
-          Phone
-          <input type="tel" name="phone" required />
-        </label>
-        <label>
-          Service
-          <select name="service">
-            <option>General Checkup</option>
-            <option>Dental Care</option>
-            <option>Skin & Hair</option>
-            <option>Cardiology</option>
-          </select>
-        </label>
-        <div class="drawer-actions">
-          <button type="submit" class="btn btn-primary">Confirm</button>
-          <button type="button" id="drawerCancel" class="btn outline">Cancel</button>
-        </div>
-      </form>
-      <div id="bookingSuccess" class="booking-success" hidden>
-        <strong>Booked!</strong>
-        <p>We will contact you shortly to confirm the appointment.</p>
-        <button id="doneBtn" class="btn">Done</button>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- HERO — End -->
+  /* Show loader function */
+  function showLoader() {
+    loader.classList.remove('hide');
+    document.body.classList.add('loading');
+  }
+
+  /* Hide loader on page load */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      loader.classList.add('hide');
+      document.body.classList.remove('loading');
+    }, 1200);
+  });
+
+  /* Intercept all links */
+  document.querySelectorAll('a[href]').forEach(link => {
+    link.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+
+      if (
+        !href ||
+        href.startsWith('#') ||
+        href.startsWith('javascript') ||
+        this.target === '_blank'
+      ) return;
+
+      e.preventDefault();
+      showLoader();
+
+      setTimeout(() => {
+        window.location.href = href;
+      }, 600);
+    });
+  });
+
+  /* Intercept all buttons with data-link */
+  document.querySelectorAll('button[data-link]').forEach(btn => {
+    btn.addEventListener('click', function () {
+      const link = this.getAttribute('data-link');
+      if (!link) return;
+
+      showLoader();
+      setTimeout(() => {
+        window.location.href = link;
+      }, 600);
+    });
+  });
+</script>
+
+
+
+
 
 
 <!-- =========================
@@ -307,11 +1107,26 @@
 </footer>
 
 
-    
+    <script>
+  const footerCols = document.querySelectorAll('.hc-col');
+
+  function revealFooter() {
+    footerCols.forEach((col, index) => {
+      const rect = col.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 80) {
+        setTimeout(() => {
+          col.classList.add('show');
+        }, index * 180); // stagger animation
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealFooter);
+  window.addEventListener('load', revealFooter);
+</script>
 
 
 
-    
 
 <script src="app.js"></script>
 </body>
